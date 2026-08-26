@@ -44,6 +44,6 @@ sequenceDiagram
 ## 3. Visión de Escalabilidad y Preparación para un API Gateway
 El sistema está arquitectónicamente preparado para integrarse de manera limpia detrás de un **API Gateway** por las siguientes razones:
 
-* **Controladores Ligeros (`APIViews`):** Al no contener lógica de negocio, cálculos ni validaciones complejas, las vistas actúan únicamente como adaptadores de transporte HTTP[cite: 1]. 
+* **Controladores Ligeros (`APIViews`):** Al no contener lógica de negocio, cálculos ni validaciones complejas, las vistas actúan únicamente como adaptadores de transporte HTTP. 
 * **Desacoplamiento de Servicios:** Toda la lógica reside en la capa de servicios (`services.py`), lo que permite que el backend pueda descomponerse o escalarse horizontalmente por dominios funcionales en el futuro.
-* **Integración con Gateway:** Un API Gateway centralizado (como Kong, Tyk o AWS API Gateway) podrá encargarse de tareas transversales como autenticación por tokens JWT, limitación de peticiones (*rate limiting*), balanceo de carga y ruteo, mientras que los endpoints de Django procesarán de forma estandarizada las solicitudes delegadas sin requerir modificaciones estructurales internas[cite: 1].
+* **Integración con Gateway:** Un API Gateway centralizado (como Kong, Tyk o AWS API Gateway) podrá encargarse de tareas transversales como autenticación por tokens JWT, limitación de peticiones (*rate limiting*), balanceo de carga y ruteo, mientras que los endpoints de Django procesarán de forma estandarizada las solicitudes delegadas sin requerir modificaciones estructurales internas.
